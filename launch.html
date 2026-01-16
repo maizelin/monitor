@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <title>SMART Launch | 敗血症預警系統</title>
+    <script src="https://cdn.jsdelivr.net/npm/fhirclient/build/fhir-client.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-900 flex items-center justify-center min-h-screen">
+
+    <div class="max-w-md w-full p-10 bg-slate-800 rounded-[2rem] border border-slate-700 shadow-2xl text-center">
+        <div class="mb-6">
+            <div class="w-16 h-16 border-4 border-t-red-500 border-slate-700 rounded-full animate-spin mx-auto"></div>
+        </div>
+
+        <h1 class="text-white text-2xl font-black italic mb-2">SEPSIS <span class="text-red-500">SENTINEL</span></h1>
+        <p class="text-slate-400 text-sm mb-8">正在啟動 SMART on FHIR 安全驗證...</p>
+
+        <div id="debug-info" class="text-left bg-black/30 p-4 rounded-xl mb-6 font-mono text-[10px] text-blue-300 space-y-1">
+            <p>Checking Launch Context...</p>
+        </div>
+
+        <div class="text-slate-500 text-[10px] uppercase tracking-widest">
+            Connecting to: <span id="server-url">Searching...</span>
+        </div>
+    </div>
+
+    
+
+    <script>
+        // 2. 取得 URL 參數用於 Demo 畫面顯示
+        const urlParams = new URLSearchParams(window.location.search);
+        const iss = urlParams.get('iss') || "https://thas.mohw.gov.tw/v/r4/fhir";
+        const launch = urlParams.get('launch');
+        
+        document.getElementById('server-url').innerText = iss;
+        const debugEl = document.getElementById('debug-info');
+        
+        if (launch) {
+            debugEl.innerHTML += `<p class="text-green-400">✓ Detected Launch Token: ${launch.substring(0, 8)}...</p>`;
+        } else {
+            debugEl.innerHTML += `<p class="text-yellow-400">

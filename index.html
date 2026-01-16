@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sepsis Sentinel | 劉進強 臨床監控</title>
+    <script src="https://cdn.jsdelivr.net/npm/fhirclient/build/fhir-client.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .warning-glow { box-shadow: 0 0 30px rgba(239, 68, 68, 0.6); border: 3px solid #ef4444 !important; }
+        .data-card { transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+        @keyframes pulse-red { 0%, 100% { background-color: #ef4444; } 50% { background-color: #b91c1c; } }
+        .bg-alert { animation: pulse-red 1.5s infinite; }
+    </style>
+</head>
+<body class="bg-slate-100 min-h-screen font-sans transition-colors duration-500">
+
+    <nav class="bg-slate-900 text-white p-4 shadow-xl flex justify-between items-center px-10 border-b-4 border-red-600">
+        <div class="flex items-center space-x-3">
+            <i class="fa-solid fa-tower-broadcast text-red-500 animate-pulse"></i>
+            <span class="font-black tracking-tighter text-xl italic uppercase">Sepsis <span class="text-red-600">Sentinel</span></span>
+        </div>
+        <div class="flex items-center space-x-6 text-xs font-mono">
+            <span class="text-slate-400">FHIR SERVER: <span class="text-blue-400">MOHW Sandbox</span></span>
+            <span id="connection-status" class="text-green-500">● Connected</span>
+        </div>
+    </nav>
+
+    <main class="container mx-auto py-8 px-4 grid grid-cols-1 lg:grid-cols-3 gap-8">
+        
+        <div class="lg:col-span-1 space-y-6">
+            <div id="patient-panel" class="bg-white p-8 rounded-[2.5rem] shadow-sm border border-slate-200 data-card">
+                <div class="flex justify-between items-start mb-6">
+                    <div>
+                        <h2 class="text-4xl font-black text-slate-800" id="pt-name">讀取中...</h2>
+                        <p class="text-slate-500 mt-2 font-medium" id="pt-info">Patient ID: 695293</p>
+                    </div>
+                    <span id="risk-badge" class="bg-slate-200 text-slate-600 px-4 py-1 rounded-full text-xs font-black uppercase">Monitoring</span>
+                </div>
+                
+                <div class="text-center py-10 bg-slate-50 rounded-[2rem] border border-slate-100 relative overflow-hidden">
+                    <h3
